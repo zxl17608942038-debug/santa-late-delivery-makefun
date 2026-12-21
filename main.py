@@ -1,20 +1,27 @@
 #!/usr/bin/env python3
-"""Santa's Late Delivery Excuse — make.fun one-liner entry."""
+"""Santa late-delivery excuse one-liner for the make.fun bounty.
+
+Santa at the door with a parcel, apologetic and bureaucratic,
+the laugh coming from the elves running a legal department.
+"""
 import os
 from pathlib import Path
 
-TEXT = "Sorry I'm late — your chimney has a 'no soliciting' sign, so I had to file an appeal with the elves' legal department."
+# Final wording: the sign forces paperwork, paperwork forces the delay.
+LINE = (
+    "Sorry I'm late — your chimney has a 'no soliciting' sign, so I "
+    "had to file an appeal with the elves' legal department."
+)
 
-assert len(TEXT) <= 140, len(TEXT)
-assert "\n" not in TEXT
 
-
-def main() -> None:
-    out_dir = Path(os.getenv("MAKEFUN_OUTPUT_DIR", "/output"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(TEXT + "\n", encoding="utf-8")
-    print(TEXT)
+def emit() -> str:
+    assert len(LINE) <= 140
+    assert "\n" not in LINE
+    folder = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "entry.txt").write_text(LINE + "\n", encoding="utf-8")
+    return LINE
 
 
 if __name__ == "__main__":
-    main()
+    print(emit())
